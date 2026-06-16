@@ -12,4 +12,26 @@ class ProjectsController < ApplicationController
   def new
     @project = Project.new
   end
+
+  def create
+    @project = Project.new(project_params)
+    # project_params filters the form data and returns only neccessary data
+    # from the project bag, in Ruby's hash presentation, it's:
+    # {
+    # "project" =>
+    #   {
+    #   "name" => "Plan a vacation"
+    #   }
+    # }
+
+    if @project.save
+        redirect_to project_path(@project)
+    else
+        render :new
+    end
+  end
+
+  def project_params
+    params.require(:project).permit(:name)
+  end
 end
