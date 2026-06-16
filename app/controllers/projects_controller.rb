@@ -25,6 +25,7 @@ class ProjectsController < ApplicationController
     # }
 
     if @project.save
+        flash[:notice] = "Proejct created successfully!"
         redirect_to project_path(@project)
     else
         render :new, status: :unprocessable_entity
@@ -39,6 +40,7 @@ class ProjectsController < ApplicationController
     @project = Project.find(params[:id])
 
     if @project.update(project_params)
+        flash[:notice] = "Proejct updated successfully!"
         redirect_to project_path(@project)
     else
         render :edit, status: :unprocessable_entity
