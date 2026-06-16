@@ -27,7 +27,7 @@ class ProjectsController < ApplicationController
     if @project.save
         redirect_to project_path(@project)
     else
-        render :new
+        render :new, status: :unprocessable_entity
     end
   end
 
